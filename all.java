@@ -74,3 +74,80 @@ public class ring {
 	}
 
 }
+
+
+
+////////////////////////
+
+package ds_7;
+
+import java.util.Scanner;
+
+public class Bully {
+
+    public static void startElection(int initiator, int[] process) {
+
+        boolean higherProcessExists = false;
+
+        System.out.println("\nProcess " + initiator + " starts election");
+
+        // Send election message to higher ID processes
+        for (int i = 0; i < process.length; i++) {
+
+            if (process[i] > initiator) {
+
+                higherProcessExists = true;
+
+                System.out.println("Process " + initiator +
+                        " sends ELECTION message to Process " + process[i]);
+
+                System.out.println("Process " + process[i] +
+                        " sends OK message to Process " + initiator);
+            }
+        }
+
+        // If no higher process exists
+        if (!higherProcessExists) {
+
+            System.out.println("\nProcess " + initiator +
+                    " becomes the NEW COORDINATOR");
+
+            System.out.println("Process " + initiator +
+                    " sends COORDINATOR message to all processes");
+
+            return;
+        }
+
+        // Higher processes now start their own elections
+        for (int i = 0; i < process.length; i++) {
+
+            if (process[i] > initiator) {
+
+                startElection(process[i], process);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of processes: ");
+        int n = sc.nextInt();
+
+        int[] process = new int[n];
+
+        System.out.println("Enter process IDs:");
+
+        for (int i = 0; i < n; i++) {
+            process[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter initiator process: ");
+        int initiator = sc.nextInt();
+
+        startElection(initiator, process);
+
+        sc.close();
+    }
+}
